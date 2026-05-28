@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 35% 98%;
+  --foreground: 222 47% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 10%;
+  --primary: 190 95% 42%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 220 16% 92%;
+  --secondary-foreground: 222 47% 12%;
+  --muted: 220 16% 92%;
+  --muted-foreground: 220 9% 40%;
+  --accent: 258 90% 66%;
+  --accent-foreground: 0 0% 100%;
+  --border: 220 18% 84%;
+  --input: 220 18% 84%;
+  --ring: 190 95% 42%;
+}
+
+.dark {
+  --background: 224 42% 5%;
+  --foreground: 210 40% 96%;
+  --card: 224 36% 8%;
+  --card-foreground: 210 40% 96%;
+  --primary: 188 98% 52%;
+  --primary-foreground: 222 47% 8%;
+  --secondary: 225 24% 14%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 225 24% 14%;
+  --muted-foreground: 218 16% 70%;
+  --accent: 262 88% 68%;
+  --accent-foreground: 0 0% 100%;
+  --border: 225 22% 18%;
+  --input: 225 22% 18%;
+  --ring: 188 98% 52%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.14), transparent 36rem),
+    radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 34rem),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+}
+
+.glass {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(20px);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #67e8f9, #a78bfa, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-mask {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  z-index: 60;
+  width: 18rem;
+  height: 18rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 65%);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
